@@ -1,4 +1,4 @@
-<?php ob_start(); ?>
+
 <div class="row">
     <div class="col-12">
         <div class="card">
@@ -15,8 +15,4 @@
         </div>
     </div>
 </div>
-<?php
-$content = ob_get_clean();
-$title = 'Dashboard';
-require_once dirname(__DIR__) . '/views/layouts/main.php';
-?>
+

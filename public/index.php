@@ -31,14 +31,14 @@ use App\Middleware\AuthMiddleware;
 require_once __DIR__ . '/../app/routes/routes.php';
 
 // Handle the request
-try {
+// try {
     Router::handle();
-} catch (Exception $e) {
-    // Log the error
-    error_log($e->getMessage());
+// } catch (Exception $e) {
+//     // Log the error
+//     error_log($e->getMessage());
     
-    // Show error page
-    http_response_code(500);
-    echo 'An error occurred. Please try again later.';
-    exit();
-}
+//     // Show error page
+//     http_response_code(500);
+//     echo 'An error occurred. Please try again later.';
+//     exit();
+// }

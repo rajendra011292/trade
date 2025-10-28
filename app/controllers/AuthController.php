@@ -30,6 +30,11 @@ class AuthController {
         $error = '';
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Verify CSRF token
+            if (!isset($_POST['csrf_token']) || !\App\Core\CSRF::verifyToken($_POST['csrf_token'])) {
+                http_response_code(403);
+                die('Invalid CSRF token');
+            }
             try {
                 $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
                 $password = $_POST['password'] ?? '';
@@ -72,7 +77,17 @@ class AuthController {
             }
         }
         
-        require_once __DIR__ . '/../views/auth/login.php';
+        // Set the title and page title
+        
+        // Start output buffering
+        ob_start();
+        // Include the view file
+        include __DIR__ . '/../views/auth/login.php';
+        // Get the view content
+        $content = ob_get_clean();
+        
+        // Include the base layout
+        require_once __DIR__ . '/../views/layouts/auth.php';
     }
     
     /**
@@ -107,6 +122,11 @@ class AuthController {
         $error = '';
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Verify CSRF token
+            if (!isset($_POST['csrf_token']) || !\App\Core\CSRF::verifyToken($_POST['csrf_token'])) {
+                http_response_code(403);
+                die('Invalid CSRF token');
+            }
             try {
                 // Basic input validation
                 $username = trim($_POST['username'] ?? '');
@@ -144,8 +164,17 @@ class AuthController {
                 FlashMessage::add('error', $error);
             }
         }
+    
         
-        require_once __DIR__ . '/../views/auth/register.php';
+        // Start output buffering
+        ob_start();
+        // Include the view file
+        include __DIR__ . '/../views/auth/register.php';
+        // Get the view content
+        $content = ob_get_clean();
+        
+        // Include the base layout
+        require_once __DIR__ . '/../views/layouts/auth.php';
     }
 
     /**
@@ -200,15 +229,39 @@ class AuthController {
             exit();
         }
         
-        require_once __DIR__ . '/../views/dashboard.php';
+    
+        
+        // Start output buffering
+        ob_start();
+        // Include the view file
+        include __DIR__ . '/../views/dashboard.php';
+        // Get the view content
+        $content = ob_get_clean();
+        
+        // Include the base layout
+        require_once __DIR__ . '/../views/layouts/main.php';
     }
 
     // In AuthController.php
 public function showForgotPassword(): void {
-    $pageTitle = 'Forgot Password';
-    require_once __DIR__ . '/../views/auth/forgot-password.php';
+   
+    
+    // Start output buffering
+    ob_start();
+    // Include the view file
+    include __DIR__ . '/../views/auth/forgot-password.php';
+    // Get the view content
+    $content = ob_get_clean();
+    
+    // Include the base layout
+    require_once __DIR__ . '/../views/layouts/auth.php';
 }
 
+/**
+ * Handle forgot password form submission
+ * 
+ * @return void
+ */
 public function handleForgotPassword(): void {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Location: /forgot-password');
@@ -254,20 +307,28 @@ public function handleForgotPassword(): void {
         
         mail($email, $subject, $message, $headers);
 
-        FlashMessage::add('success', 'Password reset link has been sent to your email.');
-        header('Location: /login');
-        exit();
-
+        FlashMessage::add('success', 'If an account with that email exists, we have sent a password reset link.');
     } catch (\Exception $e) {
-        FlashMessage::add('danger', $e->getMessage());
+        // Log the error for debugging
+        error_log('Password reset error: ' . $e->getMessage());
+        
+        // Show a generic error message to the user
+        FlashMessage::add('danger', 'An error occurred while processing your request. Please try again.');
+        
+        // Redirect back to the forgot password page
         header('Location: /forgot-password');
         exit();
     }
 }
 
-    public function showResetPassword(): void {
+/**
+ * Show password reset form
+ * 
+ * @return void
+ */
+public function showResetPassword(): void {
     $token = $_GET['token'] ?? '';
-    
+        
     if (empty($token)) {
         FlashMessage::add('danger', 'Invalid or expired reset link.');
         header('Location: /forgot-password');
@@ -277,8 +338,8 @@ public function handleForgotPassword(): void {
     // Verify token exists and is not expired
     $stmt = $this->db->prepare("
         SELECT email FROM password_resets 
-        WHERE token = ? AND expires_at > NOW()
-    ");
+        WHERE token = ? AND expires_at > NOW()");
+    
     $stmt->execute([$token]);
     $reset = $stmt->fetch();
     
@@ -288,10 +349,27 @@ public function handleForgotPassword(): void {
         exit();
     }
     
-    $pageTitle = 'Reset Password';
-    require_once __DIR__ . '/../views/auth/reset-password.php';
+   
+    
+    // Store token in session for validation
+    $_SESSION['reset_token'] = $token;
+    
+    // Start output buffering
+    ob_start();
+    // Include the view file
+    include __DIR__ . '/../views/auth/reset-password.php';
+    // Get the view content
+    $content = ob_get_clean();
+    
+    // Include the base layout
+    require_once __DIR__ . '/../views/layouts/auth.php';
 }
 
+/**
+ * Handle password reset form submission
+ * 
+ * @return void
+ */
 public function handleResetPassword(): void {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Location: /forgot-password');

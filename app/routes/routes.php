@@ -20,6 +20,13 @@ Router::add('POST', '/reset-password', 'AuthController@handleResetPassword');
 Router::protect('GET', '/dashboard', 'AuthController@dashboard');
 Router::protect('GET', '/profile', 'UserController@profile');
 Router::protect('GET', '/settings', 'UserController@settings');
+Router::protect('GET', '/trade/plan', 'TradeController@planTrade');
+Router::protect('POST', '/trade/save', 'TradeController@planTrade');
+Router::protect('GET', '/trade/plans', 'TradeController@viewPlans');
+Router::protect('GET', '/trade/view', 'TradeController@viewPlan');
+Router::protect('POST', '/trade/adjust', 'TradeController@adjustPlan');
+Router::protect('POST', '/trade/cancel', 'TradeController@cancelPlan');
+Router::protect('POST', '/trade/execute', 'TradeController@executePlan');
 
 // API routes (if needed)
 // Router::add('GET', '/api/data', 'ApiController@getData');
