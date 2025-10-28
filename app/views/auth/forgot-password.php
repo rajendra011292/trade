@@ -18,30 +18,6 @@ $pageTitle = 'Forgot Password';
 
         <!-- Card -->
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-            <?php if (isset($error)): ?>
-                <div class="bg-red-50 border-l-4 border-red-500 p-4">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm text-red-700">
-                                <?= htmlspecialchars($error) ?>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <?php if (isset($success) && $success): ?>
-                <div class="bg-green-50 border-l-4 border-green-500 p-4">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
                         </div>
                         <div class="ml-3">
                             <p class="text-sm text-green-700">
@@ -53,6 +29,12 @@ $pageTitle = 'Forgot Password';
             <?php endif; ?>
 
             <div class="p-8">
+                <?php if (isset($error)): ?>
+                    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                        <?= htmlspecialchars($error) ?>
+                    </div>
+                <?php endif; ?>
+
                 <form class="space-y-6" action="/forgot-password" method="post" id="forgotPasswordForm" novalidate>
                     <?= \App\Core\CSRF::getTokenField() ?>
                     
@@ -73,9 +55,6 @@ $pageTitle = 'Forgot Password';
                                    placeholder="you@example.com"
                                    value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
                         </div>
-                        <p class="mt-1 text-sm text-red-600 hidden" id="email-error">
-                            Please enter a valid email address.
-                        </p>
                     </div>
 
                     <!-- Submit Button -->
@@ -102,7 +81,7 @@ $pageTitle = 'Forgot Password';
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('forgotPasswordForm');
     const emailInput = document.getElementById('email');
-    const emailError = document.getElementById('email-error');
+    // const emailError = document.getElementById('email-error');
     
     // Email validation
     function validateEmail() {
@@ -110,12 +89,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         
         if (email && !isValid) {
-            emailError.classList.remove('hidden');
-            emailInput.classList.add('border-red-500');
+            // emailError.classList.remove('hidden');
+            // emailInput.classList.add('border-red-500');
             return false;
         } else {
-            emailError.classList.add('hidden');
-            emailInput.classList.remove('border-red-500');
+            // emailError.classList.add('hidden');
+            // emailInput.classList.remove('border-red-500');
             return true;
         }
     }
@@ -131,9 +110,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 event.preventDefault();
                 event.stopPropagation();
                 
-                if (!isEmailValid) {
-                    emailError.classList.remove('hidden');
-                }
+                // if (!isEmailValid) {
+                //     emailError.classList.remove('hidden');
+                // }
             }
             
             form.classList.add('validated');

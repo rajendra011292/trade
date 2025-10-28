@@ -73,7 +73,7 @@ class AuthController {
                 }
             } catch (\Exception $e) {
                 $error = $e->getMessage();
-                FlashMessage::add('error', $error);
+                // FlashMessage::add('error', $error);
             }
         }
         
@@ -161,7 +161,7 @@ class AuthController {
                 }
             } catch (\Exception $e) {
                 $error = $e->getMessage();
-                FlashMessage::add('error', $error);
+                // FlashMessage::add('error', $error);
             }
         }
     
@@ -313,7 +313,7 @@ public function handleForgotPassword(): void {
         error_log('Password reset error: ' . $e->getMessage());
         
         // Show a generic error message to the user
-        FlashMessage::add('danger', 'An error occurred while processing your request. Please try again.');
+        // FlashMessage::add('danger', 'An error occurred while processing your request. Please try again.');
         
         // Redirect back to the forgot password page
         header('Location: /forgot-password');
@@ -431,7 +431,7 @@ public function handleResetPassword(): void {
         exit();
 
     } catch (\Exception $e) {
-        FlashMessage::add('danger', $e->getMessage());
+        // FlashMessage::add('danger', $e->getMessage());
         header('Location: /forgot-password');
         exit();
     }

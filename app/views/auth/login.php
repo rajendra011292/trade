@@ -18,24 +18,14 @@ $pageTitle = 'Login';
 
         <!-- Card -->
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-            <?php if (isset($error)): ?>
-                <div class="bg-red-50 border-l-4 border-red-500 p-4">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm text-red-700">
-                                <?= htmlspecialchars($error) ?>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
 
             <div class="p-8">
+                <?php if (isset($error)): ?>
+                    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                        <?= htmlspecialchars($error) ?>
+                    </div>
+                <?php endif; ?>
+
                 <form class="space-y-6" action="/login" method="post" id="loginForm" novalidate>
                     <?= \App\Core\CSRF::getTokenField() ?>
                     
@@ -56,9 +46,6 @@ $pageTitle = 'Login';
                                    class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150"
                                    placeholder="you@example.com">
                         </div>
-                        <p class="mt-1 text-sm text-red-600 hidden" id="email-error">
-                            Please enter a valid email address.
-                        </p>
                     </div>
 
                     <!-- Password Field -->
@@ -87,9 +74,6 @@ $pageTitle = 'Login';
                                 <span id="hidePassword" class="text-indigo-600 hover:text-indigo-500 transition-colors hidden">Hide</span>
                             </button>
                         </div>
-                        <p class="mt-1 text-sm text-red-600 hidden" id="password-error">
-                            Password must be at least 8 characters long.
-                        </p>
                     </div>
 
                     <!-- Remember Me -->
@@ -147,7 +131,7 @@ $pageTitle = 'Login';
                 <!-- Sign Up Link -->
                 <div class="mt-6 text-center">
                     <p class="text-sm text-gray-600">
-                        Don't have an account?{' '}
+                        Don't have an account?
                         <a href="/register" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
                             Sign up
                         </a>
@@ -166,8 +150,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const showPassword = document.getElementById('showPassword');
     const hidePassword = document.getElementById('hidePassword');
     const emailInput = document.getElementById('email');
-    const emailError = document.getElementById('email-error');
-    const passwordError = document.getElementById('password-error');
+    // const emailError = document.getElementById('email-error');
+    // const passwordError = document.getElementById('password-error');
     
     // Toggle password visibility
     if (togglePassword && password && showPassword && hidePassword) {
@@ -194,12 +178,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
             
             if (email && !isValid) {
-                emailError.classList.remove('hidden');
-                emailInput.classList.add('border-red-500');
+                // emailError.classList.remove('hidden');
+                // emailInput.classList.add('border-red-500');
                 return false;
             } else {
-                emailError.classList.add('hidden');
-                emailInput.classList.remove('border-red-500');
+                // emailError.classList.add('hidden');
+                // emailInput.classList.remove('border-red-500');
                 return true;
             }
         }
@@ -209,12 +193,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const isValid = pwd.length >= 8;
             
             if (pwd && !isValid) {
-                passwordError.classList.remove('hidden');
-                password.classList.add('border-red-500');
+                // passwordError.classList.remove('hidden');
+                // password.classList.add('border-red-500');
                 return false;
             } else {
-                passwordError.classList.add('hidden');
-                password.classList.remove('border-red-500');
+                // passwordError.classList.add('hidden');
+                // password.classList.remove('border-red-500');
                 return true;
             }
         }
@@ -230,8 +214,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 event.preventDefault();
                 event.stopPropagation();
                 
-                if (!isEmailValid) emailError.classList.remove('hidden');
-                if (!isPasswordValid) passwordError.classList.remove('hidden');
+                // if (!isEmailValid) emailError.classList.remove('hidden');
+                // if (!isPasswordValid) passwordError.classList.remove('hidden');
             }
             
             form.classList.add('validated');
